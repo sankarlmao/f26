@@ -1060,11 +1060,12 @@ section {
     color: var(--accent);
     margin-bottom: 10px;
 }
-#player-iframe {
+#player-iframe, #player-video {
     width: 100%;
     height: 100%;
     border: none;
     z-index: 2;
+    background: #000;
 }
 
 /* Feed Server selector tabs */

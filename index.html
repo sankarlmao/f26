@@ -335,7 +335,8 @@
                     <i class="fas fa-satellite"></i>
                     <p>Select ingest channel below</p>
                 </div>
-                <iframe id="player-iframe" allowfullscreen allow="autoplay; encrypted-media"></iframe>
+                <iframe id="player-iframe" allowfullscreen allow="autoplay; encrypted-media" class="hidden"></iframe>
+                <video id="player-video" controls playsinline class="hidden"></video>
             </div>
             <div class="player-sources" id="player-sources">
                 <h4><i class="fas fa-server"></i> Channel Channels</h4>
@@ -411,6 +412,7 @@
         <i class="fas fa-chevron-up"></i>
     </button>
 
+    <script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.8/dist/hls.min.js"></script>
     <script src="app.js"></script>
 </body>
 </html>

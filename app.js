@@ -15,9 +15,9 @@ const MATCHES_DATA = [
         team1: { name: "Portugal", logo: "🇵🇹", score: 2 },
         team2: { name: "DR Congo", logo: "🇨🇩", score: 1 },
         sources: [
-            { name: "EpicSports Main Ingest", type: "embed", url: "https://www.youtube.com/embed/dQw4w9WgXcQ?autoplay=1" },
-            { name: "KooraLive FIFA Feed", type: "embed", url: "https://player.vimeo.com/video/503309618?autoplay=1" },
-            { name: "YallaShoot Direct", type: "embed", url: "https://www.youtube.com/embed/9XAS9901844?autoplay=1" }
+            { name: "HLS Intel Ingest", type: "hls", url: "https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8" },
+            { name: "MP4 Backup Ingest", type: "mp4", url: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4" },
+            { name: "KooraLive FIFA Feed", type: "embed", url: "https://player.vimeo.com/video/503309618?autoplay=1" }
         ],
         popular: true
     },
@@ -30,8 +30,8 @@ const MATCHES_DATA = [
         team1: { name: "Argentina", logo: "🇦🇷", score: 1 },
         team2: { name: "France", logo: "🇫🇷", score: 1 },
         sources: [
-            { name: "EpicSports Direct", type: "embed", url: "https://www.youtube.com/embed/9XAS9901844?autoplay=1" },
-            { name: "Score808 Channel 1", type: "embed", url: "https://player.vimeo.com/video/503309618?autoplay=1" }
+            { name: "Live Ingest A (HLS)", type: "hls", url: "https://demo.unified-streaming.com/k8s/features/stable/video/tears-of-steel/tears-of-steel.ism/.m3u8" },
+            { name: "Score808 Backup (MP4)", type: "mp4", url: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/Sintel.mp4" }
         ],
         popular: true
     },
@@ -44,7 +44,7 @@ const MATCHES_DATA = [
         team1: { name: "Real Madrid", logo: "⚪", score: 0 },
         team2: { name: "Manchester City", logo: "🩵", score: 1 },
         sources: [
-            { name: "Footem Live 4", type: "embed", url: "https://www.youtube.com/embed/dQw4w9WgXcQ?autoplay=1" },
+            { name: "Footem Live 4 (MP4)", type: "mp4", url: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4" },
             { name: "TotalSportek HD Feed", type: "embed", url: "https://player.vimeo.com/video/503309618?autoplay=1" }
         ]
     },
@@ -57,7 +57,7 @@ const MATCHES_DATA = [
         team1: { name: "Brazil", logo: "🇧🇷", score: 1 },
         team2: { name: "Uruguay", logo: "🇺🇾", score: 0 },
         sources: [
-            { name: "EpicSports Qualifiers", type: "embed", url: "https://www.youtube.com/embed/9XAS9901844?autoplay=1" }
+            { name: "EpicSports Qualifiers (HLS)", type: "hls", url: "https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8" }
         ]
     },
     
@@ -204,6 +204,7 @@ let currentView = "grid";
 let currentSearchQuery = "";
 let selectedMatch = null;
 let chatTimer = null;
+let hlsInstance = null;
 
 // DOM Selectors
 const elements = {
@@ -224,6 +225,7 @@ const elements = {
     playerCloseBtn: document.getElementById("player-close-btn"),
     playerModalCloseOverlay: document.getElementById("player-modal-close-overlay"),
     playerIframe: document.getElementById("player-iframe"),
+    playerVideo: document.getElementById("player-video"),
     playerPlaceholder: document.getElementById("player-placeholder"),
     playerMatchInfo: document.getElementById("player-match-info"),
     sourceTabs: document.getElementById("source-tabs"),
@@ -647,14 +649,63 @@ window.openPlayer = function(matchId) {
 
 function loadStreamSource(source) {
     elements.playerPlaceholder.classList.add("hidden");
-    elements.playerIframe.classList.remove("hidden");
-    elements.playerIframe.src = source.url;
+    
+    // Reset players
+    elements.playerIframe.classList.add("hidden");
+    elements.playerIframe.src = "";
+    elements.playerVideo.classList.add("hidden");
+    elements.playerVideo.pause();
+    elements.playerVideo.src = "";
+    
+    if (hlsInstance) {
+        hlsInstance.destroy();
+        hlsInstance = null;
+    }
+
+    const url = source.url;
+    const isHLS = url.includes(".m3u8") || source.type === "hls";
+    const isMP4 = url.includes(".mp4") || source.type === "mp4";
+
+    if (isHLS) {
+        elements.playerVideo.classList.remove("hidden");
+        if (typeof Hls !== 'undefined' && Hls.isSupported()) {
+            hlsInstance = new Hls({
+                maxMaxBufferLength: 10,
+                lowLatencyMode: true
+            });
+            hlsInstance.loadSource(url);
+            hlsInstance.attachMedia(elements.playerVideo);
+            hlsInstance.on(Hls.Events.MANIFEST_PARSED, function() {
+                elements.playerVideo.play().catch(e => console.log("Autoplay prevented", e));
+            });
+        } else if (elements.playerVideo.canPlayType('application/vnd.apple.mpegurl')) {
+            elements.playerVideo.src = url;
+            elements.playerVideo.addEventListener('loadedmetadata', function() {
+                elements.playerVideo.play().catch(e => console.log("Autoplay prevented", e));
+            });
+        } else {
+            alert("This feed format is not supported by your current browser.");
+        }
+    } else if (isMP4) {
+        elements.playerVideo.classList.remove("hidden");
+        elements.playerVideo.src = url;
+        elements.playerVideo.play().catch(e => console.log("Autoplay prevented", e));
+    } else {
+        elements.playerIframe.classList.remove("hidden");
+        elements.playerIframe.src = url;
+    }
 }
 
 function closePlayerModal() {
     elements.playerModal.classList.remove("active");
     document.body.style.overflow = ""; // Restore scroll
     elements.playerIframe.src = "";
+    elements.playerVideo.pause();
+    elements.playerVideo.src = "";
+    if (hlsInstance) {
+        hlsInstance.destroy();
+        hlsInstance = null;
+    }
     selectedMatch = null;
     clearInterval(chatTimer);
 }
