@@ -1,55 +1,67 @@
 // ==========================================================================
-// STREAMZONE - CORE WEB APP STATE & INTERACTION
+// fcuk_subscriptions - CORE WEB APP STATE & INTERACTION
 // ==========================================================================
 
 // Complete Mock Database representing live matches, upcoming schedules and sources.
 // This database structure provides high fidelity information for UI/UX rendering.
 const MATCHES_DATA = [
-    // Live Football Matches
+    // Live FIFA / Football Matches (Main Focus)
     {
         id: "fb-1",
         sport: "football",
-        league: "Premier League",
+        league: "FIFA World Cup",
         status: "live",
         statusText: "Live - 73'",
-        team1: { name: "Arsenal", logo: "🔴", score: 2 },
-        team2: { name: "Chelsea", logo: "🔵", score: 1 },
+        team1: { name: "Portugal", logo: "🇵🇹", score: 2 },
+        team2: { name: "DR Congo", logo: "🇨🇩", score: 1 },
         sources: [
-            { name: "EpicSports HD", type: "embed", url: "https://www.youtube.com/embed/dQw4w9WgXcQ?autoplay=1" },
-            { name: "Score808 Feed", type: "embed", url: "https://player.vimeo.com/video/503309618?autoplay=1" },
-            { name: "KooraLive Stream", type: "embed", url: "https://www.youtube.com/embed/9XAS9901844?autoplay=1" }
+            { name: "EpicSports Main Ingest", type: "embed", url: "https://www.youtube.com/embed/dQw4w9WgXcQ?autoplay=1" },
+            { name: "KooraLive FIFA Feed", type: "embed", url: "https://player.vimeo.com/video/503309618?autoplay=1" },
+            { name: "YallaShoot Direct", type: "embed", url: "https://www.youtube.com/embed/9XAS9901844?autoplay=1" }
         ],
         popular: true
     },
     {
         id: "fb-2",
         sport: "football",
-        league: "La Liga",
+        league: "FIFA World Cup",
         status: "live",
         statusText: "Live - 34'",
-        team1: { name: "Real Madrid", logo: "⚪", score: 0 },
-        team2: { name: "Barcelona", logo: "🔵🔴", score: 0 },
+        team1: { name: "Argentina", logo: "🇦🇷", score: 1 },
+        team2: { name: "France", logo: "🇫🇷", score: 1 },
         sources: [
             { name: "EpicSports Direct", type: "embed", url: "https://www.youtube.com/embed/9XAS9901844?autoplay=1" },
-            { name: "YallaShoot Stream", type: "embed", url: "https://player.vimeo.com/video/503309618?autoplay=1" }
+            { name: "Score808 Channel 1", type: "embed", url: "https://player.vimeo.com/video/503309618?autoplay=1" }
         ],
         popular: true
     },
     {
         id: "fb-3",
         sport: "football",
-        league: "Serie A",
+        league: "Champions League",
         status: "live",
         statusText: "Live - HT",
-        team1: { name: "Juventus", logo: "⚫⚪", score: 1 },
-        team2: { name: "AC Milan", logo: "🔴⚫", score: 1 },
+        team1: { name: "Real Madrid", logo: "⚪", score: 0 },
+        team2: { name: "Manchester City", logo: "🩵", score: 1 },
         sources: [
-            { name: "Footem Live", type: "embed", url: "https://www.youtube.com/embed/dQw4w9WgXcQ?autoplay=1" },
-            { name: "TotalSportek HD", type: "embed", url: "https://player.vimeo.com/video/503309618?autoplay=1" }
+            { name: "Footem Live 4", type: "embed", url: "https://www.youtube.com/embed/dQw4w9WgXcQ?autoplay=1" },
+            { name: "TotalSportek HD Feed", type: "embed", url: "https://player.vimeo.com/video/503309618?autoplay=1" }
+        ]
+    },
+    {
+        id: "fb-4",
+        sport: "football",
+        league: "FIFA World Cup Qualifiers",
+        status: "live",
+        statusText: "Live - 12'",
+        team1: { name: "Brazil", logo: "🇧🇷", score: 1 },
+        team2: { name: "Uruguay", logo: "🇺🇾", score: 0 },
+        sources: [
+            { name: "EpicSports Qualifiers", type: "embed", url: "https://www.youtube.com/embed/9XAS9901844?autoplay=1" }
         ]
     },
     
-    // Live Cricket Matches
+    // Live Cricket Sector
     {
         id: "cr-1",
         sport: "cricket",
@@ -64,21 +76,8 @@ const MATCHES_DATA = [
         ],
         popular: true
     },
-    {
-        id: "cr-2",
-        sport: "cricket",
-        league: "IPL 2026",
-        status: "live",
-        statusText: "Live - 4.1 Overs",
-        team1: { name: "Mumbai Indians", logo: "🔵⚡", score: "38/1" },
-        team2: { name: "Royal Challengers", logo: "🔴🦁", score: "0/0" },
-        sources: [
-            { name: "CricfyTV 2", type: "embed", url: "https://www.youtube.com/embed/dQw4w9WgXcQ?autoplay=1" },
-            { name: "Sportzty Live", type: "embed", url: "https://player.vimeo.com/video/503309618?autoplay=1" }
-        ]
-    },
 
-    // Live Basketball
+    // Live Basketball Sector
     {
         id: "bk-1",
         sport: "basketball",
@@ -88,13 +87,12 @@ const MATCHES_DATA = [
         team1: { name: "LA Lakers", logo: "🟡🟣", score: 84 },
         team2: { name: "Boston Celtics", logo: "🟢⚪", score: 88 },
         sources: [
-            { name: "Score808 NBA", type: "embed", url: "https://player.vimeo.com/video/503309618?autoplay=1" },
-            { name: "SportsTrack Basketball", type: "embed", url: "https://www.youtube.com/embed/dQw4w9WgXcQ?autoplay=1" }
+            { name: "Score808 NBA Feed", type: "embed", url: "https://player.vimeo.com/video/503309618?autoplay=1" }
         ],
         popular: true
     },
 
-    // Live Tennis
+    // Live Tennis Sector
     {
         id: "tn-1",
         sport: "tennis",
@@ -104,12 +102,11 @@ const MATCHES_DATA = [
         team1: { name: "C. Alcaraz", logo: "🇪🇸", score: "6 | 4 | 6" },
         team2: { name: "J. Sinner", logo: "🇮🇹", score: "4 | 6 | 3" },
         sources: [
-            { name: "EpicSports Tennis", type: "embed", url: "https://www.youtube.com/embed/dQw4w9WgXcQ?autoplay=1" },
-            { name: "YacineTV Multi", type: "embed", url: "https://player.vimeo.com/video/503309618?autoplay=1" }
+            { name: "EpicSports Tennis Direct", type: "embed", url: "https://www.youtube.com/embed/dQw4w9WgXcQ?autoplay=1" }
         ]
     },
 
-    // Live Formula 1
+    // Live Formula 1 Sector
     {
         id: "f1-1",
         sport: "f1",
@@ -119,8 +116,7 @@ const MATCHES_DATA = [
         team1: { name: "L. Hamilton (Mercedes)", logo: "🏎️", score: "P1" },
         team2: { name: "M. Verstappen (Red Bull)", logo: "🏎️", score: "P2" },
         sources: [
-            { name: "EpicSports F1 Feed", type: "embed", url: "https://www.youtube.com/embed/9XAS9901844?autoplay=1" },
-            { name: "TotalSportek F1", type: "embed", url: "https://player.vimeo.com/video/503309618?autoplay=1" }
+            { name: "EpicSports F1 Feed", type: "embed", url: "https://www.youtube.com/embed/9XAS9901844?autoplay=1" }
         ]
     },
 
@@ -128,24 +124,24 @@ const MATCHES_DATA = [
     {
         id: "fb-up-1",
         sport: "football",
-        league: "Champions League",
+        league: "FIFA World Cup",
         status: "upcoming",
         statusText: "Starting at 23:30",
-        team1: { name: "Man City", logo: "🩵", score: "-" },
-        team2: { name: "PSG", logo: "🔴🔵", score: "-" },
+        team1: { name: "England", logo: "🏴󠁧󠁢󠁥󠁮󠁧󠁿", score: "-" },
+        team2: { name: "Germany", logo: "🇩🇪", score: "-" },
         sources: [
-            { name: "EpicSports Main", type: "embed", url: "https://www.youtube.com/embed/dQw4w9WgXcQ?autoplay=1" },
-            { name: "KooraLive", type: "embed", url: "https://player.vimeo.com/video/503309618?autoplay=1" }
+            { name: "EpicSports Main Ingest", type: "embed", url: "https://www.youtube.com/embed/dQw4w9WgXcQ?autoplay=1" },
+            { name: "KooraLive Direct", type: "embed", url: "https://player.vimeo.com/video/503309618?autoplay=1" }
         ]
     },
     {
         id: "fb-up-2",
         sport: "football",
-        league: "Champions League",
+        league: "FIFA World Cup",
         status: "upcoming",
         statusText: "Starting at 23:30",
-        team1: { name: "Bayern Munich", logo: "🔴⚪", score: "-" },
-        team2: { name: "Real Madrid", logo: "⚪", score: "-" },
+        team1: { name: "Spain", logo: "🇪🇸", score: "-" },
+        team2: { name: "Netherlands", logo: "🇳🇱", score: "-" },
         sources: [
             { name: "EpicSports Premium", type: "embed", url: "https://www.youtube.com/embed/9XAS9901844?autoplay=1" }
         ]
@@ -159,8 +155,7 @@ const MATCHES_DATA = [
         team1: { name: "Makhachev", logo: "🇷🇺", score: "-" },
         team2: { name: "Poirier", logo: "🇺🇸", score: "-" },
         sources: [
-            { name: "EpicSports FightPass", type: "embed", url: "https://player.vimeo.com/video/503309618?autoplay=1" },
-            { name: "YacineTV UFC", type: "embed", url: "https://www.youtube.com/embed/dQw4w9WgXcQ?autoplay=1" }
+            { name: "EpicSports FightPass", type: "embed", url: "https://player.vimeo.com/video/503309618?autoplay=1" }
         ]
     },
 
@@ -168,11 +163,11 @@ const MATCHES_DATA = [
     {
         id: "fb-yest-1",
         sport: "football",
-        league: "Premier League",
+        league: "FIFA World Cup",
         status: "yesterday",
         statusText: "FT",
-        team1: { name: "Liverpool", logo: "🔴", score: 3 },
-        team2: { name: "Man United", logo: "👹", score: 1 },
+        team1: { name: "Italy", logo: "🇮🇹", score: 2 },
+        team2: { name: "Belgium", logo: "🇧🇪", score: 0 },
         sources: []
     },
     {
@@ -188,18 +183,18 @@ const MATCHES_DATA = [
 ];
 
 // List of random users & chats for live chat simulation
-const CHAT_USERS = ["RonaldoFan", "MessiGOAT", "CricketLover99", "LeBron6", "SpeedyG", "TacticalManager", "StreamViewer", "SportsGeek", "LfcFan", "SuperStriker"];
+const CHAT_USERS = ["RonaldoFan", "MessiGOAT", "TacticalManager", "StreamViewer", "SportsGeek", "LfcFan", "SuperStriker", "IntelOfficer", "SectorCommander", "FifaExpert"];
 const CHAT_PHRASES = [
     "WHAT A GOAL!!! 🔥🔥🔥",
-    "Is that offside?",
-    "Great stream, zero buffer!",
-    "Let's go India! 🇮🇳🏏",
-    "Lakers need to trade their bench ASAP.",
-    "EpicSports stream is the best quality",
-    "Where is the English commentary?",
-    "Sinner is playing out of his mind",
-    "Hamilton driving like a legend today!",
-    "Who is going to win this match?"
+    "Is that offside? Check replay!",
+    "Great feed, zero buffer on fcuk_subscriptions!",
+    "Satellite lock is perfect",
+    "Let's go Portugal! 🇵🇹",
+    "Bypassing subscription paywalls in HD quality is epic",
+    "Where is the English commentary channel?",
+    "Argentina is playing out of their minds",
+    "Messi with the magic pass! 🐐",
+    "Who is going to win this World Cup match?"
 ];
 
 // App State
